@@ -1,0 +1,10 @@
+{
+  "name": "gb-sage-ai-review",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tooling for the gb-sage AI PR review workflow. Runtime is `npx -y tsx`; no installed deps required.",
+  "type": "module",
+  "scripts": {
+    "review:local": "GITHUB_REPOSITORY=$GITHUB_REPOSITORY PR_NUMBER=$PR_NUMBER tsx scripts/ai-review/index.ts"
+  }
+}

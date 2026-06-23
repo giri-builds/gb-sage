@@ -1,0 +1,17 @@
+{
+	"ulid": "01KVTPSVRN39MQREDEZ7SEEKFK",
+	"minTime": 1782223217503,
+	"maxTime": 1782230400000,
+	"stats": {
+		"numSamples": 2070,
+		"numSeries": 5,
+		"numChunks": 16
+	},
+	"compaction": {
+		"level": 1,
+		"sources": [
+			"01KVTPSVRN39MQREDEZ7SEEKFK"
+		]
+	},
+	"version": 1
+}

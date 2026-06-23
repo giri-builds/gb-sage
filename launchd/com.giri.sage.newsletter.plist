@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.giri.sage.newsletter</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/1067761/giri-builds/gb-sage/launchd/sage-agent-daily.sh</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/1067761/giri-builds/gb-sage</string>
+
+    <!--
+        Daily 06:00 local time. If the Mac is asleep at the trigger, launchd
+        runs the job at the next wake. RunAtLoad is false so loading the plist
+        does NOT immediately fire a run; use `launchctl start
+        com.giri.sage.newsletter` to trigger manually.
+    -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>6</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <!-- Captured stdout/stderr live in ~/Library/Logs/sage/ -->
+    <key>StandardOutPath</key>
+    <string>/Users/1067761/Library/Logs/sage/agent.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/1067761/Library/Logs/sage/agent.err</string>
+
+    <!-- Cap CPU + memory so a runaway agent can't degrade the Mac. -->
+    <key>LowPriorityIO</key>
+    <true/>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+
+    <key>Nice</key>
+    <integer>5</integer>
+</dict>
+</plist>
